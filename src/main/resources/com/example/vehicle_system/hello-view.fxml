@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="10" prefWidth="1100" prefHeight="800" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.vehicle_system.controller.HelloController"
+      style="-fx-background-color: #2C3E50;">
+
+    <!-- ===== STYLED MENU BAR ===== -->
+    <MenuBar style="-fx-background-color: #1A252F; -fx-border-color: #4682B4; -fx-border-width: 0 0 2 0;">
+        <Menu text="File" style="-fx-text-fill: #F0F8FF;">
+            <MenuItem text="Export Logs to File" onAction="#handleExportLogs"
+                      style="-fx-background-color: #2C3E50; -fx-text-fill: #F0F8FF;"/>
+            <SeparatorMenuItem />
+            <MenuItem text="Exit" onAction="#handleExit"
+                      style="-fx-background-color: #2C3E50; -fx-text-fill: #F0F8FF;"/>
+        </Menu>
+        <Menu text="Admin" style="-fx-text-fill: #F0F8FF;">
+            <MenuItem text="Manage User Access" onAction="#handleAdminAccess"
+                      style="-fx-background-color: #2C3E50; -fx-text-fill: #F0F8FF;"/>
+        </Menu>
+    </MenuBar>
+
+    <!-- ===== TOP ACTION BAR ===== -->
+    <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 15 20; -fx-background-color: #2C3E50;">
+        <Button fx:id="actionButton" text="➕ ADD NEW VEHICLE" onAction="#handleAddVehicle"
+                style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-padding: 8 15; -fx-background-radius: 5; -fx-cursor: hand;">
+            <effect>
+                <DropShadow color="#4682B4" radius="15" spread="0.3"/>
+            </effect>
+        </Button>
+        <Separator orientation="VERTICAL" style="-fx-background-color: #4682B4;"/>
+        <Label text="⚡ SYSTEM STATUS:" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold;"/>
+        <ProgressBar fx:id="sysProgress" progress="0.0" prefWidth="200"
+                     style="-fx-accent: #4682B4; -fx-background-color: #1A252F; -fx-background-radius: 10;"/>
+        <ProgressIndicator fx:id="sysIndicator" progress="0.0"
+                           style="-fx-progress-color: #4682B4;"/>
+    </HBox>
+
+    <!-- ===== STYLED TAB PANE ===== -->
+    <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"
+             style="-fx-background-color: #1A252F; -fx-tab-text-color: #F0F8FF;">
+
+        <!-- Tab 1: General Records -->
+        <Tab text="📊 GENERAL RECORDS">
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #2C3E50;">
+                <TableView fx:id="vehicleTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #1A252F; -fx-background-radius: 5; -fx-border-color: #4682B4; -fx-border-radius: 5;">
+                    <columns>
+                        <TableColumn fx:id="colReg" text="REGISTRATION NUMBER" prefWidth="200"
+                                     style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <TableColumn fx:id="colMake" text="MAKE" prefWidth="150"
+                                     style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <TableColumn fx:id="colModel" text="MODEL" prefWidth="150"
+                                     style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Tab 2: Workshop -->
+        <Tab text="🔧 WORKSHOP">
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #2C3E50;">
+                <Label text="🔧 VEHICLE SERVICE HISTORY" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold; -fx-font-size: 14;"/>
+                <ListView fx:id="workshopListView" prefHeight="300"
+                          style="-fx-background-color: #1A252F; -fx-border-color: #4682B4; -fx-border-radius: 5;"/>
+                <Separator style="-fx-background-color: #4682B4;"/>
+                <Label text="➕ ADD NEW SERVICE RECORD" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                <HBox spacing="10">
+                    <TextField fx:id="serviceRegField" promptText="Vehicle Registration" HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #1A252F; -fx-text-fill: #F0F8FF; -fx-border-color: #4682B4; -fx-border-radius: 3; -fx-padding: 8;"/>
+                    <TextField fx:id="serviceTypeField" promptText="Service Type" HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #1A252F; -fx-text-fill: #F0F8FF; -fx-border-color: #4682B4; -fx-border-radius: 3; -fx-padding: 8;"/>
+                    <TextField fx:id="serviceCostField" promptText="Cost" HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #1A252F; -fx-text-fill: #F0F8FF; -fx-border-color: #4682B4; -fx-border-radius: 3; -fx-padding: 8;"/>
+                    <Button text="💾 ADD SERVICE" onAction="#handleAddService"
+                            style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!-- Tab 3: Customer -->
+        <Tab text="👤 CUSTOMER PORTAL">
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #2C3E50;">
+                <Label text="👤 VEHICLE CONDITION REPORT &amp; QUERIES" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold; -fx-font-size: 14;"/>
+
+                <HBox spacing="10">
+                    <Label text="🔍 REGISTRATION NUMBER:" style="-fx-text-fill: #F0F8FF; -fx-font-weight: bold;"/>
+                    <TextField fx:id="customerRegField" promptText="e.g., MMAH001" HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #1A252F; -fx-text-fill: #F0F8FF; -fx-border-color: #4682B4; -fx-border-radius: 3; -fx-padding: 8;"/>
+                    <Button text="🔍 CHECK STATUS" onAction="#handleCustomerCheck"
+                            style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+
+                <Separator style="-fx-background-color: #4682B4;"/>
+
+                <Label text="📋 VEHICLE DETAILS" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold;"/>
+                <ScrollPane prefHeight="200" style="-fx-background: #1A252F; -fx-border-color: #4682B4; -fx-border-radius: 5;">
+                    <VBox fx:id="customerDetailsContainer" spacing="8" style="-fx-padding: 10; -fx-background-color: #1A252F;">
+                    </VBox>
+                </ScrollPane>
+
+                <Label text="💬 CUSTOMER QUERY" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <TextField fx:id="customerQueryField" promptText="Ask a question about your vehicle..." HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #1A252F; -fx-text-fill: #F0F8FF; -fx-border-color: #4682B4; -fx-border-radius: 3; -fx-padding: 8;"/>
+                    <Button text="📤 SUBMIT QUERY" onAction="#handleSubmitQuery"
+                            style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+
+                <Label text="📜 QUERY HISTORY" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold;"/>
+                <ListView fx:id="queryHistoryList" prefHeight="150"
+                          style="-fx-background-color: #1A252F; -fx-border-color: #4682B4; -fx-border-radius: 5;"/>
+
+                <Label fx:id="customerInfoLabel" visible="false" managed="false"/>
+            </VBox>
+        </Tab>
+
+        <!-- Tab 4: Insurance -->
+        <Tab text="🛡️ INSURANCE">
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #2C3E50;">
+                <Label text="🛡️ INSURANCE TRACKING &amp; POLICY DETAILS" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold; -fx-font-size: 14;"/>
+                <ListView fx:id="insuranceList" prefHeight="400"
+                          style="-fx-background-color: #1A252F; -fx-border-color: #4682B4; -fx-border-radius: 5;"/>
+            </VBox>
+        </Tab>
+
+        <!-- Tab 5: Police -->
+        <Tab text="👮 POLICE PORTAL">
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #2C3E50;">
+                <Label text="👮 LAW ENFORCEMENT VERIFICATION PORTAL" style="-fx-text-fill: #FF6B6B; -fx-font-weight: bold; -fx-font-size: 14;"/>
+                <HBox spacing="10">
+                    <TextField fx:id="policeSearchField" promptText="Enter Vehicle Registration to check status..." HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #1A252F; -fx-text-fill: #F0F8FF; -fx-border-color: #4682B4; -fx-border-radius: 3; -fx-padding: 8;"/>
+                    <Button text="🔍 VERIFY VEHICLE" onAction="#handlePoliceSearch"
+                            style="-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </Tab>
+    </TabPane>
+
+    <!-- ===== STYLED BOTTOM SECTION ===== -->
+    <VBox spacing="5" style="-fx-padding: 15; -fx-background-color: #1A252F;">
+        <Label text="📋 VEHICLE TRANSACTION LOGS (SCROLLABLE)" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold; -fx-font-size: 12;"/>
+        <ScrollPane prefHeight="120" style="-fx-background-color: #1A252F; -fx-border-color: #4682B4; -fx-border-radius: 5;">
+            <ListView fx:id="dummyListView" prefHeight="110"
+                      style="-fx-background-color: #1A252F;"/>
+        </ScrollPane>
+        <Label text="📄 VEHICLE RECORDS PAGINATION" style="-fx-text-fill: #87CEEB; -fx-font-weight: bold; -fx-font-size: 12; -fx-padding: 5 0 0 0;"/>
+        <Pagination fx:id="pagination" pageCount="5"
+                    style="-fx-background-color: #2C3E50; -fx-border-color: #4682B4; -fx-border-radius: 5;"/>
+    </VBox>
+
+</VBox>

@@ -1,0 +1,408 @@
+/* ===== STYLE.CSS - Professional Rugged Theme ===== */
+/* Color Scheme: Steel Blue (#4682B4), Payne's Grey (#2C3E50), Onyx (#1A252F), Azure (#F0F8FF) */
+
+.root {
+    -fx-font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+/* ===== TABLE VIEW STYLING ===== */
+.table-view {
+    -fx-background-color: #1A252F;
+    -fx-background-radius: 8;
+    -fx-border-color: #4682B4;
+    -fx-border-radius: 8;
+    -fx-border-width: 2;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #4682B4;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #2C3E50;
+    -fx-border-width: 0 1 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #F0F8FF;
+    -fx-padding: 8 5;
+    -fx-border-color: #2C3E50;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #1A252F;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #233240;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #3A5A7A;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #4682B4;
+}
+
+/* ===== TAB PANE STYLING ===== */
+.tab-pane .tab-header-area {
+    -fx-padding: 0 0 0 0;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: #1A252F;
+    -fx-border-color: #4682B4;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #2C3E50;
+    -fx-text-fill: #F0F8FF;
+    -fx-padding: 10 20;
+    -fx-border-radius: 5 5 0 0;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #4682B4;
+    -fx-text-fill: white;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #F0F8FF;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+/* ===== SCROLL PANE STYLING ===== */
+.scroll-pane {
+    -fx-background-color: #1A252F;
+    -fx-border-color: #4682B4;
+    -fx-border-radius: 5;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: #1A252F;
+}
+
+/* ===== LIST VIEW STYLING ===== */
+.list-view {
+    -fx-background-color: #1A252F;
+    -fx-border-color: #4682B4;
+    -fx-border-radius: 5;
+}
+
+.list-view .list-cell {
+    -fx-text-fill: #F0F8FF;
+    -fx-background-color: #1A252F;
+    -fx-padding: 8;
+    -fx-border-color: #2C3E50;
+    -fx-border-width: 0 0 1 0;
+}
+
+.list-view .list-cell:odd {
+    -fx-background-color: #233240;
+}
+
+.list-view .list-cell:hover {
+    -fx-background-color: #3A5A7A;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #4682B4;
+}
+
+/* ===== TEXT AREA & TEXT FIELD STYLING ===== */
+.text-area, .text-field {
+    -fx-background-color: #1A252F;
+    -fx-text-fill: #F0F8FF;
+    -fx-border-color: #4682B4;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}
+
+.text-area .content {
+    -fx-background-color: #1A252F;
+}
+
+.text-area .scroll-pane {
+    -fx-background-color: #1A252F;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #87CEEB;
+    -fx-border-width: 2;
+}
+
+/* ===== BUTTON STYLING ===== */
+.button {
+    -fx-background-color: #4682B4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 15;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);
+}
+
+.button:hover {
+    -fx-background-color: #5A9BD4;
+    -fx-effect: dropshadow(gaussian, rgba(70,130,180,0.5), 10, 0, 0, 3);
+}
+
+.button:pressed {
+    -fx-background-color: #3A6A9A;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 2, 0, 0, 1);
+}
+
+/* ===== PROGRESS BAR STYLING ===== */
+.progress-bar {
+    -fx-background-color: #1A252F;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #4682B4;
+    -fx-background-radius: 10;
+}
+
+.progress-bar .track {
+    -fx-background-color: #2C3E50;
+    -fx-background-radius: 10;
+}
+
+/* ===== PROGRESS INDICATOR STYLING ===== */
+.progress-indicator {
+    -fx-progress-color: #4682B4;
+}
+
+.progress-indicator .determinate-indicator {
+    -fx-background-color: #1A252F;
+}
+
+/* ===== PAGINATION STYLING ===== */
+.pagination {
+    -fx-background-color: #2C3E50;
+    -fx-border-color: #4682B4;
+    -fx-border-radius: 5;
+    -fx-padding: 5;
+}
+
+.pagination .pagination-control {
+    -fx-background-color: #2C3E50;
+}
+
+.pagination .button {
+    -fx-background-color: #4682B4;
+    -fx-text-fill: white;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+}
+
+.pagination .button:hover {
+    -fx-background-color: #5A9BD4;
+}
+
+/* ===== SCROLL BAR STYLING ===== */
+.scroll-bar:vertical {
+    -fx-background-color: #1A252F;
+    -fx-pref-width: 10;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #4682B4;
+    -fx-background-radius: 5;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #5A9BD4;
+}
+
+.scroll-bar:horizontal {
+    -fx-background-color: #1A252F;
+    -fx-pref-height: 10;
+}
+
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #4682B4;
+    -fx-background-radius: 5;
+}
+
+/* ===== MENU BAR STYLING ===== */
+.menu-bar {
+    -fx-background-color: #1A252F;
+    -fx-border-color: #4682B4;
+    -fx-border-width: 0 0 2 0;
+}
+
+.menu-bar .menu {
+    -fx-text-fill: #F0F8FF;
+    -fx-padding: 8 15;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: #4682B4;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: #F0F8FF;
+    -fx-font-weight: bold;
+}
+
+.menu-item {
+    -fx-background-color: #2C3E50;
+    -fx-text-fill: #F0F8FF;
+}
+
+.menu-item:hover {
+    -fx-background-color: #4682B4;
+}
+
+.menu-item .label {
+    -fx-text-fill: #F0F8FF;
+}
+
+/* ===== SEPARATOR STYLING ===== */
+.separator:vertical .line {
+    -fx-background-color: #4682B4;
+    -fx-pref-width: 2;
+}
+
+.separator:horizontal .line {
+    -fx-background-color: #4682B4;
+    -fx-pref-height: 2;
+}
+
+/* ===== LABEL STYLING ===== */
+.label {
+    -fx-text-fill: #F0F8FF;
+}
+
+/* ===== TOOLTIP STYLING ===== */
+.tooltip {
+    -fx-background-color: #4682B4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10;
+    -fx-background-radius: 5;
+}
+/* ===== IMPROVED TABLE VIEW ===== */
+.table-view {
+    -fx-background-color: #1A252F;
+    -fx-background-radius: 10;
+    -fx-border-color: #4682B4;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #4682B4;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-padding: 12 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14;
+    -fx-letter-spacing: 0.5px;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #F0F8FF;
+    -fx-padding: 12 8;
+    -fx-font-size: 13;
+    -fx-border-color: #2C3E50;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #1A252F;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #1E2A3A;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #2A4E6E;
+    -fx-cursor: hand;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #4682B4;
+    -fx-text-fill: white;
+}
+
+/* Add subtle icons to table headers (requires Java code, optional) */
+/* Insurance list items with icons */
+.insurance-list-cell {
+    -fx-padding: 8 12;
+    -fx-border-color: #2C3E50;
+    -fx-border-width: 0 0 1 0;
+}
+
+.insurance-list-cell:odd {
+    -fx-background-color: #1E2A3A;
+}
+
+.insurance-list-cell .label {
+    -fx-text-fill: #F0F8FF;
+}
+
+/* Global hover effects */
+.button, .list-cell, .table-row-cell, .tab {
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+/* Rounded corners for all major containers */
+.tab-pane, .scroll-pane, .list-view, .table-view {
+    -fx-background-radius: 8;
+}
+
+/* Better spacing for ScrollPane content */
+.scroll-pane > .viewport {
+    -fx-background-color: #1A252F;
+}
+
+/* Icon style for list items (optional) */
+.list-cell:filled:selected {
+    -fx-background-color: #4682B4;
+}
+/* Global hover effects */
+.button, .list-cell, .table-row-cell, .tab {
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+/* Rounded corners for all major containers */
+.tab-pane, .scroll-pane, .list-view, .table-view {
+    -fx-background-radius: 8;
+}
+
+/* Better spacing for ScrollPane content */
+.scroll-pane > .viewport {
+    -fx-background-color: #1A252F;
+}
+
+/* Icon style for list items (optional) */
+.list-cell:filled:selected {
+    -fx-background-color: #4682B4;
+}
